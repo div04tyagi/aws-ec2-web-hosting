@@ -49,8 +49,8 @@ The alarm publishes notifications to an SNS topic when it enters the ALARM state
 ## Project Files
 
 - [`user-data.sh`](scripts/user-data.sh): EC2 initialization and website deployment script.
-- `documentation/`: Architecture diagram.
-- `screenshots/`: AWS configuration and implementation evidence.
+- [Architecture Diagram](documentation/architecture-image.png): AWS infrastructure architecture.
+- [Screenshots](screenshots/): AWS configuration and implementation evidence.
 
 ## Key Learnings
 
