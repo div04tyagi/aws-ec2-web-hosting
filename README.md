@@ -1,68 +1,71 @@
 
 # AWS EC2 Web Hosting with S3, IAM, CloudWatch & SNS
 
-## 📌 Project Overview
+## Project Overview
 
-This project demonstrates how to deploy and host a static website on an Amazon EC2 instance using Apache HTTP Server.
+Built and deployed a static website on Amazon EC2 using Apache HTTP Server and Amazon Linux 2023.
 
-The project integrates Amazon S3 for object storage, IAM roles for secure AWS service access, EC2 User Data for automated server configuration, CloudWatch for infrastructure monitoring, and SNS for email-based alerts.
+The project uses Amazon S3 to store website assets, an IAM role to provide secure access from EC2 to S3, and EC2 User Data to automate server configuration and website deployment.
 
-The objective is to gain practical hands-on experience with AWS compute, storage, identity and access management, automation, monitoring, and alerting.
+Amazon CloudWatch monitors EC2 CPU utilization, while Amazon SNS delivers email notifications when the configured CPU alarm is triggered.
 
-## 🛠️ AWS Services & Technologies
+## AWS Services & Technologies
 
-| Service / Technology | Purpose |
+| Service / Technology | Implementation |
 |---|---|
-| Amazon EC2 | Hosts the website |
-| Amazon S3 | Stores website image assets |
-| AWS IAM | Provides secure access from EC2 to S3 using IAM roles |
-| EC2 User Data | Automates server configuration and Apache installation |
-| Amazon CloudWatch | Monitors EC2 CPU utilization and generates alarms |
-| Amazon SNS | Sends email notifications when CloudWatch alarms are triggered |
-| Apache HTTP Server | Serves the static website |
-| Amazon Linux | Operating system for the EC2 instance |
-| HTML & CSS | Website development |
+| Amazon EC2 | Hosted the static website |
+| Amazon S3 | Stored website image assets |
+| AWS IAM | Provided role-based S3 access to EC2 |
+| EC2 User Data | Automated Apache installation and website deployment |
+| Amazon CloudWatch | Monitored CPU utilization and triggered alarms |
+| Amazon SNS | Delivered CPU alarm notifications through email |
+| Apache HTTP Server | Served website content |
+| Amazon Linux 2023 | EC2 operating system |
+| Bash, HTML, CSS, AWS CLI | Automation and website technologies |
 
-## 🏗️ Architecture
+## Implementation
 
-**Architecture diagram:** To be added after implementation.
+1. Created an S3 bucket and uploaded the website image.
+2. Configured an IAM role with restricted `s3:GetObject` permission.
+3. Created an EC2 User Data script to install Apache and deploy the website.
+4. Launched an EC2 instance and attached the IAM role.
+5. Verified website accessibility through the EC2 public IP.
+6. Configured a CloudWatch CPU utilization alarm.
+7. Created an SNS topic and confirmed an email subscription.
+8. Integrated CloudWatch with SNS and tested notifications by generating CPU load.
 
-## ⚙️ Implementation Steps
+## Monitoring & Alerting
 
-1. Create an S3 bucket and upload website image assets.
-2. Create an IAM role with appropriate S3 read permissions.
-3. Prepare an EC2 User Data script to install Apache and configure the website.
-4. Launch and configure an EC2 instance.
-5. Deploy and test the website.
-6. Configure CloudWatch CPU utilization monitoring.
-7. Create an SNS topic and configure email notifications.
-8. Connect the CloudWatch alarm to the SNS topic.
-9. Generate CPU load and test alert notifications.
+Configured a CloudWatch alarm with the following conditions:
 
-## 📊 Monitoring & Alerting
+- **Metric:** `CPUUtilization`
+- **Statistic:** Average
+- **Period:** 5 minutes
+- **Threshold:** Greater than 70%
+- **Evaluation:** 2 out of 2 datapoints
 
-- Monitor EC2 CPU utilization using Amazon CloudWatch.
-- Configure a CPU utilization threshold alarm.
-- Integrate CloudWatch alarms with an SNS topic.
-- Receive email notifications when the configured alarm condition is met.
+The alarm publishes notifications to an SNS topic when it enters the ALARM state. Email delivery was successfully tested using CPU load generation.
 
-## 📸 Screenshots
+## Project Files
 
-Screenshots of AWS configurations, successful website deployment, CloudWatch alarms, and SNS notifications will be added during implementation.
+- [`user-data.sh`](scripts/user-data.sh): EC2 initialization and website deployment script.
+- `documentation/`: Architecture diagram.
+- `screenshots/`: AWS configuration and implementation evidence.
 
-## 📚 Key Learnings
+## Key Learnings
 
-- EC2 instance provisioning and Linux server administration.
-- S3 object storage and IAM-based access control.
-- Automated server configuration using EC2 User Data.
-- CloudWatch metrics and alarm configuration.
-- SNS email notification integration.
-- AWS infrastructure troubleshooting.
+- Provisioning and configuring EC2 instances.
+- Hosting websites using Apache on Amazon Linux.
+- Using IAM roles for secure AWS service access.
+- Automating server configuration through EC2 User Data.
+- Configuring CloudWatch metrics and alarms.
+- Integrating SNS for automated email notifications.
+- Troubleshooting AWS infrastructure and validating deployments.
 
-## 🧹 Resource Cleanup
+## Resource Cleanup
 
-All AWS resources will be reviewed and cleaned up after project validation to avoid unnecessary ongoing costs.
+Review and delete project resources when they are no longer required to avoid unnecessary AWS charges.
 
-## 🚧 Project Status
+## Project Status
 
-**In Progress**
+**Core implementation and functional testing completed.**

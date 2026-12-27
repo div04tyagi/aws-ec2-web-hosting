@@ -66,3 +66,4 @@ cat > /var/www/html/index.html <<'EOF'
 
 </body>
 </html>
+EOF
